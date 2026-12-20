@@ -8,6 +8,14 @@ if(typeof module!=='undefined') module.exports=vigentes
 else {
  const lista=document.querySelector('#fechas')
  if(lista){
+  const anteriores={homesection:'#contenido',agendasection:'#agenda',experienciasection:'.formatos',holasection:'#nosotros',contactsection:'#contacto',eventos:'#agenda',corporativos:'.split.amarillo'}
+  function enlaceAnterior(){
+   const clave=location.hash.slice(1)
+   if(clave==='blog')return location.replace(document.querySelector('header a[href*="universo/"]').href)
+   if(Object.hasOwn(anteriores,clave))document.querySelector(anteriores[clave])?.scrollIntoView()
+  }
+  window.addEventListener('hashchange',enlaceAnterior)
+  window.addEventListener('load',enlaceAnterior)
   const datos=JSON.parse(document.querySelector('#datos').textContent)
   function actualizar(){
    const ids=vigentes(datos).map(e=>e.id)

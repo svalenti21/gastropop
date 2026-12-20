@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://preview-web.gastropop.pages.dev/sitemap.xml
