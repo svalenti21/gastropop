@@ -54,6 +54,8 @@ else {
  })
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('abierto')){abrir(false);menu.focus()}})
  const form=document.querySelector('form')
+ if(form) iniciarContacto(form)
+ function iniciarContacto(form){
  const estado=form.querySelector('[role=status]'), boton=form.querySelector('button')
  for(const chip of document.querySelectorAll('[data-servicio]')){
   chip.addEventListener('click',()=>{
@@ -69,7 +71,7 @@ else {
    if(data.activo===true && data.id){
     identificador=data.id; boton.disabled=false
     boton.textContent='Enviar consulta'
-    estado.textContent='* Campos obligatorios. Web3Forms procesa y envía tu consulta a Gastropop.'
+    estado.textContent='* Campos obligatorios.'
    } else throw Error()
   }).catch(()=>{estado.textContent='El envío no está disponible. Intentá de nuevo más tarde.'})
  }
@@ -96,6 +98,7 @@ else {
    estado.textContent='¡Gracias! Recibimos tu consulta.'
   }catch{estado.textContent='No pudimos confirmar el envío. Probá de nuevo más tarde.'}
   finally{boton.disabled=false}
+ }
  }
 }
 
