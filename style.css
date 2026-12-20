@@ -327,3 +327,18 @@ form button:disabled{opacity:.65;cursor:default}
 .cinta img{max-width:74%;max-height:59px}
 .socios h3{padding:0 10px}
 }
+
+.preguntas{display:grid;grid-template-columns:1fr 1.9fr;gap:6vw;background:var(--cream);color:var(--ink)}
+.preguntas h2{margin:14px 0 0;text-wrap:balance}
+.preguntas details{border-bottom:1px solid #1a1a1a55}
+.preguntas details:first-child{border-top:1px solid #1a1a1a55}
+.preguntas summary{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;list-style:none;font-size:clamp(17px,1.4vw,22px);font-weight:750;line-height:1.3;padding:19px 0}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary:after{content:"";flex:0 0 20px;height:20px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.preguntas details[open] summary:after{background-size:100% 2px,0 0}
+.preguntas summary:hover:after{color:var(--orange)}
+.preguntas p,.preguntas dl{font-weight:500;margin:0 0 22px;max-width:62ch}
+.preguntas a{text-decoration:underline;text-underline-offset:3px}
+.preguntas dt{font-weight:800}
+.preguntas dd{margin:0 0 12px}
+@media(max-width:850px){.preguntas{grid-template-columns:1fr;gap:28px}}
