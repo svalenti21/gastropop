@@ -75,3 +75,65 @@ else {
   finally{boton.disabled=false}
  }
 }
+
+if(typeof document!=='undefined'){
+ const socios=document.querySelector('.socios')
+ if(socios) iniciarCarrusel(socios)
+}
+function iniciarCarrusel(socios){
+ const cinta=socios.querySelector('.cinta'), lista=cinta.querySelector('ul')
+ const [anterior,siguiente]=socios.querySelectorAll('button')
+ const reducir=matchMedia('(prefers-reduced-motion: reduce)')
+ let activo=!reducir.matches, visible=false, encima=false, frame, ultimo, resto=0
+ const ancho=()=>lista.offsetWidth
+ const paso=()=>lista.firstElementChild.offsetWidth
+ if(ancho()<=cinta.clientWidth)return
+ for(const lado of ['before','after']){
+  const copia=lista.cloneNode(true)
+  copia.setAttribute('aria-hidden','true')
+  lista[lado](copia)
+ }
+ cinta.scrollLeft=ancho()
+ anterior.hidden=siguiente.hidden=false
+ function normalizar(){
+  const w=ancho(), x=cinta.scrollLeft
+  if(w && (x<w/2||x>=w*1.5))cinta.scrollLeft=x<w/2?x+w:x-w
+ }
+ cinta.addEventListener('scroll',normalizar,{passive:true})
+ function avanzar(t){
+  const dx=resto+Math.min(64,t-(ultimo??t))*.038
+  ultimo=t
+  resto=dx%1
+  if(dx>=1)cinta.scrollLeft+=Math.floor(dx)
+  frame=requestAnimationFrame(avanzar)
+ }
+ function actualizar(){
+  cancelAnimationFrame(frame)
+  ultimo=null
+  if(activo&&visible&&!encima&&!document.hidden)frame=requestAnimationFrame(avanzar)
+ }
+ function reproducir(valor){
+  activo=valor
+  actualizar()
+ }
+ function mover(sentido){
+  reproducir(false)
+  cinta.scrollLeft+=sentido*paso()
+ }
+ socios.onfocusin=()=>reproducir(false)
+ socios.onfocusout=e=>{if(!socios.contains(e.relatedTarget))reproducir(!reducir.matches)}
+ anterior.onclick=()=>mover(-1)
+ siguiente.onclick=()=>mover(1)
+
+ socios.onmouseenter=()=>{encima=true;actualizar()}
+ socios.onmouseleave=()=>{encima=false;actualizar()}
+ cinta.onpointerdown=()=>reproducir(false)
+ cinta.addEventListener('wheel',e=>{if(e.deltaX)reproducir(false)},{passive:true})
+ socios.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();mover(e.key==='ArrowLeft'?-1:1)}
+ })
+ reducir.onchange=()=>reproducir(!reducir.matches)
+ document.addEventListener('visibilitychange',actualizar)
+ new IntersectionObserver(([entrada])=>{visible=entrada.isIntersecting;actualizar()}).observe(cinta)
+ reproducir(activo)
+}

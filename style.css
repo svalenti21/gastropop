@@ -1,4 +1,4 @@
-@font-face{font-family:K;src:url(https://cdn.jsdelivr.net/npm/@fontsource/knewave/files/knewave-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:K;src:url(media/k.woff2);font-display:swap}
 @font-face{font-family:N;src:url(media/n.woff2);font-weight:200 1000;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:600 clamp(16px,1.28vw,22px)/1.45 N,sans-serif}
@@ -305,3 +305,25 @@ footer nav{border-top:1px solid #555;padding-top:24px;width:100%}
 header nav.abierto{max-height:calc(100dvh - 72px);overflow-y:auto}
 form button:disabled{opacity:.65;cursor:default}
 @media(max-width:1000px){header nav.abierto a{padding-block:10px}header nav.abierto{gap:8px}}
+
+/* Aliados gastronómicos */
+.socios{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:16px;border-top:1px solid #2224;padding-top:26px}
+.cinta{min-width:0;flex:1;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.cinta::-webkit-scrollbar{display:none}
+.cinta ul{display:flex;list-style:none;flex:none;margin:0;padding:0}
+.cinta li{display:grid;place-items:center;width:clamp(154px,14vw,220px);height:88px}
+.cinta img{max-width:78%;max-height:74px;object-fit:contain;user-select:none}
+.cinta img:is([src$="dorado.webp"],[src$="sanar.webp"],[src$="gran-comedor.webp"]){filter:contrast(1.6) brightness(.96)}
+.socios h3{grid-column:1/-1;text-align:center;font:700 clamp(16px,1.4vw,21px)/1.3 N,sans-serif;margin:0;text-wrap:balance}
+.socios button[hidden]{display:none}
+.socios .cinta{grid-column:2}
+.socios button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;color:var(--ink);background:transparent}
+
+.socios button:hover{background:var(--ink);color:var(--yellow);transform:none}
+.socios svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:780px){
+.socios{gap:10px 0;padding-top:20px;margin-inline:-10px}
+.cinta li{width:clamp(100px,33vw,152px);height:76px}
+.cinta img{max-width:74%;max-height:59px}
+.socios h3{padding:0 10px}
+}
