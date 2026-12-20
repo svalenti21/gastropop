@@ -17,8 +17,23 @@ else {
   window.addEventListener('hashchange',enlaceAnterior)
   window.addEventListener('load',enlaceAnterior)
   const datos=JSON.parse(document.querySelector('#datos').textContent)
+  let anterioresActivos=''
   function actualizar(){
    const ids=vigentes(datos).map(e=>e.id)
+   const activos=JSON.stringify(ids)
+   if(datos.length&&activos!==anterioresActivos){
+    const script=document.querySelector('script[type="application/ld+json"]')
+    if(script){
+     const grafo=JSON.parse(script.textContent)
+     const pagina=grafo['@graph'].find(x=>x['@type']==='WebPage')
+     if(pagina?.mentions){
+      pagina.mentions=pagina.mentions.filter(x=>ids.includes(x.url.split('#')[1]))
+      if(!pagina.mentions.length)delete pagina.mentions
+      script.textContent=JSON.stringify(grafo)
+     }
+    }
+    anterioresActivos=activos
+   }
    for(const item of lista.children) item.hidden=!ids.includes(item.id)
    document.querySelector('#vacio').hidden=!!ids.length
   }
