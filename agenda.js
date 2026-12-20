@@ -6,6 +6,29 @@ function vigentes(datos, ahora=Date.now()){
 }
 if(typeof module!=='undefined') module.exports=vigentes
 else {
+ // Solo se mide el alias de pruebas. La confirmación usa una señal de un solo uso por pestaña.
+ const enPreview=location.origin==='https://preview-web.gastropop.pages.dev'
+ const confirmacion=document.querySelector('#confirmacion')
+ const marca='gastropop:envio'
+ let medir=true
+ if(confirmacion){
+  medir=false
+  try{
+   medir=sessionStorage.getItem(marca)==='ok'
+   sessionStorage.removeItem(marca)
+  }catch{}
+  if(!medir){
+   confirmacion.querySelector('h1').textContent='¿Querés hacer una consulta?'
+   confirmacion.querySelector('p').textContent='En el inicio encontrás el formulario para escribirnos.'
+  }
+ }
+ if(enPreview&&medir&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'){
+  const beacon=document.createElement('script')
+  beacon.type='module'
+  beacon.src='https://static.cloudflareinsights.com/beacon.min.js'
+  beacon.dataset.cfBeacon=JSON.stringify({token:'0a6c29d9bd0548eeb6a317262860cf63'})
+  document.head.append(beacon)
+ }
  const lista=document.querySelector('#fechas')
  if(lista){
   const anteriores={homesection:'#contenido',agendasection:'#agenda',experienciasection:'.formatos',holasection:'#nosotros',contactsection:'#contacto',eventos:'#agenda',corporativos:'.split.amarillo'}
@@ -64,7 +87,7 @@ else {
   })
  }
  boton.disabled=location.protocol==="https:"
- let identificador
+ let identificador,enviando=false
  if(location.protocol==='https:'){
   estado.textContent='Comprobando disponibilidad del formulario…'
   fetch('/api/contacto',{signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(data=>{
@@ -77,14 +100,18 @@ else {
  }
  form.onsubmit=async e=>{
   e.preventDefault()
+  if(enviando||!form.reportValidity())return
+  if(form.elements.botcheck.checked)return
   if(!identificador){
    estado.textContent='Datos validados. El envío todavía no está habilitado en este prototipo.'
    return
   }
+  enviando=true
   boton.disabled=true
   estado.textContent='Enviando…'
   try{
    const fields=new FormData(form)
+   fields.delete('botcheck')
    const payload={
     access_key:identificador,
     name:fields.get('Nombre y apellido'),
@@ -95,9 +122,15 @@ else {
    const res=await fetch('https://api.web3forms.com/submit',{signal:AbortSignal.timeout(18000),method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
    if(!res.ok||(await res.json()).success!==true)throw Error()
    form.reset()
-   estado.textContent='¡Gracias! Recibimos tu consulta.'
+   estado.textContent='¡Gracias! Tu consulta se envió.'
+   if(enPreview){
+    try{
+     sessionStorage.setItem(marca,'ok')
+     location.assign('/consulta-recibida/')
+    }catch{} // Si el navegador impide guardar la señal, se mantiene la confirmación en línea.
+   }
   }catch{estado.textContent='No pudimos confirmar el envío. Probá de nuevo más tarde.'}
-  finally{boton.disabled=false}
+  finally{enviando=false;boton.disabled=false}
  }
  }
 }
