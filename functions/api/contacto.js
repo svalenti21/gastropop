@@ -8,5 +8,11 @@ export function onRequest({request,env}){
  const activo=protocol==='https:'&&habilitado&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id||'')
  const leer=request.method==='GET'
  return Response.json(leer&&activo?{activo:true,id}:{activo:false},
-  {status:leer?200:405,headers:{'Cache-Control':'no-store','Allow':'GET'}})
+  {status:leer?200:405,headers:{
+   'Cache-Control':'no-store',
+   'Allow':'GET',
+   'X-Content-Type-Options':'nosniff',
+   'X-Robots-Tag':'noindex, nofollow',
+   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"
+  }})
 }
