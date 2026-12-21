@@ -371,3 +371,6 @@ input[name="botcheck"][hidden]{display:none}
 .video-nota video{display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;margin:auto;border-radius:16px;background:var(--ink)}
 .video-nota figcaption{max-width:46ch;margin:12px auto 0;font-size:15px}
 .lectura>h2{max-width:34ch;margin:1.5em auto .65em;font-size:clamp(25px,2.6vw,36px)}
+
+.foto[src$="/gira-amr-grupo.webp"]{filter:brightness(1.08) contrast(1.035);object-position:center 57%}
+.destacada .foto[src$="/gira-amr-grupo.webp"]{aspect-ratio:16/9}
