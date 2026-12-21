@@ -362,3 +362,5 @@ footer .pie-legal{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;w
 .autorizacion input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:#a70f52}
 @media(max-width:850px){.documento{grid-template-columns:100%;gap:24px}.documento h1{font-size:clamp(34px,8vw,46px)}}
 @media(max-width:580px){footer .pie-legal{gap:4px 16px;flex-direction:column;align-items:start}.pie-legal span{order:1;margin-top:12px}}
+
+.socios .cinta:focus-visible{mask-image:none;outline:3px solid var(--ink);outline-offset:-3px;border-radius:6px}
