@@ -128,6 +128,8 @@ nav a,.btn,button,header button,nav .btn{font-weight:600}
 #contacto small{color:#a70f52}
 form{font-size:15px;gap:18px 24px;align-items:start}
 form label{min-width:0;font-weight:600}
+.mensaje-contacto{grid-column:1/-1}
+.mensaje-contacto textarea{height:auto;min-height:100px}
 input,select,textarea{margin-top:7px;font:400 16px N,sans-serif;background:white;border:1px solid #958d85}
 textarea{height:50px;resize:vertical}
 form p{font-size:14px;margin:0;align-self:center}

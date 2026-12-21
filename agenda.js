@@ -83,7 +83,7 @@ else {
  for(const chip of document.querySelectorAll('[data-servicio]')){
   chip.addEventListener('click',()=>{
    form.querySelector('select').value=chip.dataset.servicio
-   requestAnimationFrame(()=>form.querySelector('input').focus({preventScroll:true}))
+   requestAnimationFrame(()=>form.querySelector('textarea').focus({preventScroll:true}))
   })
  }
  boton.disabled=location.protocol==="https:"
@@ -114,10 +114,9 @@ else {
    fields.delete('botcheck')
    const payload={
     access_key:identificador,
-    name:fields.get('Nombre y apellido'),
     email:fields.get('Correo electrónico'),
     subject:'Nueva consulta desde Gastropop',
-    message:[...fields].map(([k,v])=>k+': '+(v.trim()||'—')).join('\n')
+    message:[...fields].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n')
    }
    const res=await fetch('https://api.web3forms.com/submit',{signal:AbortSignal.timeout(18000),method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
    if(!res.ok||(await res.json()).success!==true)throw Error()
