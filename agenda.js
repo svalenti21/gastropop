@@ -123,7 +123,9 @@ else {
     subject:'Nueva consulta desde Gastropop',
     message:[...fields].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n')
    }
-   const res=await fetch('https://api.web3forms.com/submit',{signal:AbortSignal.timeout(18000),method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+   const datos=new FormData()
+   for(const [nombre,valor] of Object.entries(payload))datos.set(nombre,valor)
+   const res=await fetch('https://api.web3forms.com/submit',{signal:AbortSignal.timeout(18000),method:'POST',headers:{Accept:'application/json'},body:datos})
    if(!res.ok||(await res.json()).success!==true)throw Error()
    form.reset()
    estado.textContent='¡Gracias! Tu consulta se envió.'
