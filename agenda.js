@@ -102,6 +102,11 @@ else {
   e.preventDefault()
   if(enviando||!form.reportValidity())return
   if(form.elements.botcheck.checked)return
+  if(!form.elements.Mensaje.value.trim()){
+   estado.textContent='Escribí un mensaje para enviar tu consulta.'
+   form.elements.Mensaje.focus()
+   return
+  }
   if(!identificador){
    estado.textContent='Datos validados. El envío todavía no está habilitado en este prototipo.'
    return
