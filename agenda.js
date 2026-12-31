@@ -129,7 +129,7 @@ else {
    if(!res.ok||(await res.json()).success!==true)throw Error()
    form.reset()
    estado.textContent='¡Gracias! Tu consulta se envió.'
-   if(enPreview){
+   if(enPreview||['https://gastropop.com.ar','https://www.gastropop.com.ar'].includes(location.origin)){
     try{
      sessionStorage.setItem(marca,'ok')
      location.assign('/consulta-recibida/')

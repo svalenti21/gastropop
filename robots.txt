@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://preview-web.gastropop.pages.dev/sitemap.xml
+Sitemap: https://gastropop.com.ar/sitemap.xml

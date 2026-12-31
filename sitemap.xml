@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://preview-web.gastropop.pages.dev/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/experiencias/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/empresas/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/universo/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/universo/una-gira-hacia-el-mundo-del-vermut-rosarino/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/universo/tres-barrios-tres-platos/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/aviso-legal/</loc></url>
-  <url><loc>https://preview-web.gastropop.pages.dev/privacidad/</loc></url>
+  <url><loc>https://gastropop.com.ar/</loc></url>
+  <url><loc>https://gastropop.com.ar/experiencias/</loc></url>
+  <url><loc>https://gastropop.com.ar/empresas/</loc></url>
+  <url><loc>https://gastropop.com.ar/universo/</loc></url>
+  <url><loc>https://gastropop.com.ar/universo/una-gira-hacia-el-mundo-del-vermut-rosarino/</loc></url>
+  <url><loc>https://gastropop.com.ar/universo/tres-barrios-tres-platos/</loc></url>
 </urlset>
